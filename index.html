@@ -9,7 +9,7 @@
   <meta property="og:description" content="Phones with warranty, EMI, exchange and repairs. Delivery across Nepal.">
   <meta property="og:type" content="website">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobilePhoneStore","name":"BRK Mobile Hub","telephone":"+977-9749973064","address":{"@type":"PostalAddress","streetAddress":"Bhurigaun Bazar","addressLocality":"Bardiya","addressRegion":"Lumbini Province","addressCountry":"NP"},"openingHours":["Mo-Sa 09:30-20:30","Su 11:00-18:00"]}</script>
-  <meta name="theme-color" content="#0f379f">
+  <meta name="theme-color" content="#0a0f1e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231747c9'/%3E%3Crect x='10' y='5' width='12' height='22' rx='3' fill='%23ffc12e'/%3E%3Ccircle cx='14' cy='10' r='2' fill='%2310213f'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,29 +32,31 @@
         <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1549d1"/><rect x="11" y="6" width="14" height="24" rx="3.500" fill="none" stroke="#fff" stroke-width="2.200"/><path d="M16 9.500h4" stroke="#fff" stroke-width="1.800" stroke-linecap="round"/><path d="m14.800 19 2.400 2.400 4.200-4.600" fill="none" stroke="#ffb81c" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span><b>BRK</b> Mobile Hub</span>
       </a>
+      <button class="menu-btn" type="button" data-action="menu" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <div class="nav-shop">
+          <button class="nav-toggle" type="button" data-action="shop-menu" aria-expanded="false" aria-controls="shopMenu">Shop<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <div class="shop-menu" id="shopMenu"><div class="shop-tiles" id="shopTiles"></div><a class="all" href="#/shop">All products</a></div>
+        </div>
+        <a class="nav-phones" href="#/shop?cat=phones">Phones</a>
+        <a href="#/emi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-card"/></svg>EMI</a>
+        <a href="#/trade-in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-swap"/></svg>Exchange</a>
+        <a href="#/repair"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tool"/></svg>Repair</a>
+        <a class="nav-extra" href="#/track"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-truck"/></svg>Track order</a>
+        <a class="nav-extra" href="tel:+9779749973064"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Call 974-9973064</a>
+        <a class="nav-extra" href="https://www.google.com/maps/search/?api=1&query=Bhurigaun+Bazar+Bardiya+Nepal" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Find our shop</a>
+      </nav>
       <form class="search" role="search" id="searchForm">
         <label class="sr" for="q">Search products</label>
         <input id="q" type="search" placeholder="Search products" autocomplete="off">
         <button aria-label="Search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></button>
         <div class="suggest" id="suggest" hidden></div>
       </form>
-      <a class="head-link" href="https://www.google.com/maps/search/?api=1&query=Bhurigaun+Bazar+Bardiya+Nepal" target="_blank" rel="noopener" aria-label="Bhurigaun Bazar shop, free pickup. Open map"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><span>Bhurigaun Bazar<small>Free pickup</small></span></a>
       <button class="cart-btn" type="button" data-action="open-cart">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bag"/></svg>
         <span>Cart</span><span class="count" id="cartCount" hidden></span>
       </button>
     </div>
-    <nav aria-label="Main"><div class="wrap main-nav" id="mainNav">
-      <a href="#/shop">All products</a>
-      <a href="#/shop?cat=phones">Phones</a>
-      <a href="#/shop?cat=audio">Audio</a>
-      <a href="#/shop?cat=watches">Watches</a>
-      <a href="#/shop?cat=power">Charging</a>
-      <a href="#/shop?cat=protection">Protection</a>
-      <a href="#/emi" class="nav-service">EMI</a>
-      <a href="#/trade-in">Exchange</a>
-      <a href="#/repair">Repair</a>
-    </div></nav>
   </header>
 
   <main id="main" tabindex="-1"><noscript><p class="wrap">This shop needs JavaScript. You can also call us on +977 974-9973064.</p></noscript></main>
@@ -73,23 +75,43 @@
       </div>
       <div>
         <h2>Talk to us</h2>
-        <p><a href="tel:+9779749973064">+977 974-9973064</a><br><a href="https://wa.me/9779749973064" target="_blank" rel="noopener">Message on WhatsApp</a></p>
+        <ul class="foot-links foot-talk">
+          <li><a href="tel:+9779749973064"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>+977 974-9973064</a></li>
+          <li><a href="https://wa.me/9779749973064" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>Message on WhatsApp</a></li>
+        </ul>
       </div>
       <div>
         <h2>Orders and services</h2>
-        <p><a href="#/track">Track an order or repair</a><br><a href="#/trade-in">Exchange a phone</a><br><a href="#/emi">EMI calculator</a><br><a href="#/repair">Book a repair</a></p>
+        <ul class="foot-links">
+          <li><a href="#/track">Track an order or repair</a></li>
+          <li><a href="#/trade-in">Exchange a phone</a></li>
+          <li><a href="#/emi">EMI calculator</a></li>
+          <li><a href="#/repair">Book a repair</a></li>
+        </ul>
       </div>
     </div>
-    <p class="wrap legal"><span>© 2026 BRK Mobile Hub</span><span>Pay by cash, eSewa, Khalti or bank EMI</span></p>
+    <p class="wrap legal"><span>© 2026 BRK Mobile Hub</span><span>Pay by cash, eSewa, Khalti or bank EMI</span><a class="credit" href="https://www.moonlapse.tech/" target="_blank" rel="noopener">Website by <b>Moonlapse</b></a></p>
   </footer>
 
   <a class="fab" href="https://wa.me/9779749973064" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></a>
+
+  <nav class="tabbar" aria-label="Quick links">
+    <a href="#/"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></span>Home</a>
+    <a href="#/shop"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg></span>Shop</a>
+    <a href="#/trade-in"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-swap"/></svg></span>Exchange</a>
+    <a href="#/repair"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tool"/></svg></span>Repair</a>
+    <a href="https://wa.me/9779749973064" target="_blank" rel="noopener"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></span>WhatsApp</a>
+  </nav>
 
   <dialog class="drawer" id="cart" aria-labelledby="cartTitle"></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <g id="i-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g>
+      <g id="i-down" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></g>
+      <g id="i-home" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z"/></g>
+      <g id="i-grid" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></g>
       <g id="i-search" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g>
       <g id="i-bag" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l1 13H4z"/><path d="M8.5 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></g>
       <g id="i-pin" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></g>

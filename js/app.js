@@ -104,13 +104,20 @@
           <div class="hero-copy">
             <h1 tabindex="-1">New phones with warranty, delivered across Nepal</h1>
             <p>Order online, or collect free from our shop in Bhurigaun.</p>
-            <a class="btn btn-white" href="#/shop?cat=phones">Shop phones</a>
+            <div class="row"><a class="btn btn-white" href="#/shop?cat=phones">Shop phones</a><a class="btn btn-line" href="#/trade-in">Exchange yours</a></div>
           </div>
           <img class="hero-img" src="img/hero.webp" alt="Pixel 8 Pro, OnePlus 12, iPhone 18 Pro Max and Galaxy S24 Ultra side by side" width="1600" height="1000" fetchpriority="high">
         </div>
         <a class="banner promo promo-emi" href="#/emi"><span><b>0% EMI</b><span>Phones from ${npr(Math.min(...phones.filter(hasEmi).map(p => monthly(p.price, longest))))} a month</span><u>Work out your EMI</u></span>${art(byId('prod_s24ultra'), 2)}</a>
-        <a class="banner promo promo-swap" href="#/trade-in"><span><b lang="ne">पुरानो दिनुस्,<br>नयाँ लिनुस्</b><span>Exchange your old phone and pay the difference</span><u>Check its value</u></span>${art(byId('prod_oneplus12'), 1)}</a>
+        <a class="banner promo promo-swap" href="#/trade-in"><span><b lang="ne">पुरानो दिनुस्, <br>नयाँ लिनुस्</b><span>Exchange your old phone and pay the difference</span><u>Check its value</u></span>${art(byId('prod_oneplus12'), 1)}</a>
       </section>
+
+      <section class="wrap trust-top" aria-label="Why buy from us"><ul class="trust">
+        <li>${icon('shield')}<div><b>Warranty on every phone</b><span>One year, stated on each product</span></div></li>
+        <li>${icon('truck')}<div><b>Delivery across Nepal</b><span>Or free pickup in Bhurigaun</span></div></li>
+        <li>${icon('card')}<div><b>Cash on delivery</b><span>Or pay when you collect</span></div></li>
+        <li>${icon('tool')}<div><b>90-day repair warranty</b><span>Free diagnosis at the shop</span></div></li>
+      </ul></section>
 
       <section class="wrap section"><h2>Shop by category</h2>
         <ul class="cats">${tiles.map(([k, id, c]) => `<li><a href="#/shop?cat=${k}">${art(byId(id), c)}<b>${S.categories[k]}</b></a></li>`).join('')}
@@ -144,13 +151,7 @@
       <section class="wrap section">
         <div class="section-head"><h2>Audio, charging and protection</h2><a href="#/shop">See all products</a></div>
         ${grid(['prod_airpodspro2', 'redmi-watch-4', 'samsung-45w', 'clear-case'].map(byId))}
-      </section>
-      <section class="wrap" aria-label="Why buy from us"><ul class="trust">
-        <li>${icon('shield')}<div><b>Warranty on every phone</b><span>One year, stated on each product</span></div></li>
-        <li>${icon('truck')}<div><b>Delivery across Nepal</b><span>Or free pickup in Bhurigaun</span></div></li>
-        <li>${icon('card')}<div><b>Cash on delivery</b><span>Or pay when you collect</span></div></li>
-        <li>${icon('tool')}<div><b>90-day repair warranty</b><span>Free diagnosis at the shop</span></div></li>
-      </ul></section>`;
+      </section>`;
     const quick = () => {
       const [b, m] = $('#quickModel').value.split('|');
       $('#quickValue').textContent = npr(S.tradeIn.models[b][m] + S.tradeIn.bonus);
@@ -550,6 +551,7 @@
     if (!b) return;
     const host = b.closest('[data-id]'), i = +b.closest('[data-line]')?.dataset.line;
     const actions = {
+      menu() { toggleMenu(b); }, 'shop-menu'() { toggleMenu(b); },
       skip() { e.preventDefault(); main.focus(); },
       'open-cart': openCart,
       'close-cart': () => cartEl.close(),
@@ -618,14 +620,51 @@
   });
   $('#searchForm').addEventListener('focusout', e => { if (!$('#searchForm').contains(e.relatedTarget)) setTimeout(() => { if (!$('#searchForm').contains(document.activeElement)) closeBox(); }, 150); });
 
+  /* ---------- menus ---------- */
+  $('#shopTiles').innerHTML = Object.entries(S.categories).map(([k, name]) => `<a href="#/shop?cat=${k}">${art(S.products.find(p => p.cat === k), 0)}${name}</a>`).join('');
+  const menuBtns = $$('.menu-btn, .nav-toggle');
+  function closeMenus() { menuBtns.forEach(b => b.setAttribute('aria-expanded', 'false')); }
+  function toggleMenu(b) { const open = b.getAttribute('aria-expanded') === 'true'; closeMenus(); b.setAttribute('aria-expanded', String(!open)); }
+  // A tap elsewhere, a chosen link or Escape closes the menu
+  addEventListener('click', e => { if (!e.target.closest('.menu-btn, .nav-toggle') && (e.target.closest('#mainNav a') || !e.target.closest('#mainNav'))) closeMenus(); });
+  addEventListener('keydown', e => {
+    const open = e.key === 'Escape' && menuBtns.find(b => b.getAttribute('aria-expanded') === 'true');
+    if (open) { closeMenus(); open.focus(); }
+  });
+  $('.nav-shop').addEventListener('focusout', e => { if (e.relatedTarget && !$('.nav-shop').contains(e.relatedTarget)) $('.nav-toggle').setAttribute('aria-expanded', 'false'); });
+
   /* ---------- routing ---------- */
   function markNav() {
-    $$('#mainNav a').forEach(a => {
-      const [path, qs = ''] = a.getAttribute('href').split('?'), [cur, cq = ''] = location.hash.split('?');
-      const on = path === cur && (new URLSearchParams(cq).get('cat') || '') === qs.slice(4);
+    $$('#mainNav a, .tabbar a[href^="#"]').forEach(a => {
+      const [path, qs = ''] = a.getAttribute('href').split('?'), [cur, cq = ''] = (location.hash || '#/').split('?');
+      const on = path === cur && (a.closest('.tabbar') || (new URLSearchParams(cq).get('cat') || '') === qs.slice(4));
       on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
     });
   }
+  // The header and the phone bottom bar match what is behind them: dark over the banners and footer, white over the page
+  const darkAt = y => $$('.banners, .site-footer').some(e => { const r = e.getBoundingClientRect(); return r.top <= y && r.bottom >= y; });
+  const tabbar = $('.tabbar');
+  function tintBar() {
+    const b = tabbar.getBoundingClientRect(), y = b.top + b.height / 2;
+    if (b.height) tabbar.classList.toggle('on-dark', scrollY < 8 || darkAt(y));
+  }
+  // On phones the search row hides on the way down and returns on the way up
+  const header = $('.site-header');
+  let lastY = 0;
+  function slimHeader() {
+    const y = Math.max(0, scrollY), d = y - lastY;
+    if (y > 140 && Math.abs(d) < 5) return;
+    lastY = y;
+    if ($('#searchForm').contains(document.activeElement) || $('.menu-btn').getAttribute('aria-expanded') === 'true') return;
+    header.classList.toggle('slim', y > 140 && d > 0);
+  }
+  function glassHeader() {
+    const on = scrollY > $('.topbar').offsetHeight + 4;
+    header.classList.toggle('glass', on);
+    header.classList.toggle('light', on && !darkAt(34));
+  }
+  addEventListener('scroll', () => { tintBar(); slimHeader(); glassHeader(); }, { passive: true });
+  addEventListener('resize', tintBar);
   // Each history entry gets a key, so Back returns to where the shopper was
   history.scrollRestoration = 'manual';
   const spots = (() => { try { return JSON.parse(sessionStorage.getItem('brk.spots')) || {}; } catch { return {}; } })();
@@ -645,11 +684,11 @@
     markNav();
     const next = known || Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     if (!known) history.replaceState({ spot: next }, '');
-    scrollTo(0, spots[next] || 0); spot = next;
+    scrollTo(0, spots[next] || 0); spot = next; tintBar(); lastY = scrollY; header.classList.remove('slim'); glassHeader();
     if (!first) $('h1', main)?.focus({ preventScroll: true });
     first = false;
   }
-  addEventListener('hashchange', () => { closeBox(); if (cartEl.open) cartEl.close(); render(); });
+  addEventListener('hashchange', () => { closeBox(); closeMenus(); if (cartEl.open) cartEl.close(); render(); });
   const st = openStatus();
   $$('[data-open-status]').forEach(el => {
     el.textContent = st.text.replace(/(\d) ([AP]M)/, '$1\u00a0$2'); el.classList.toggle('is-open', st.open);
